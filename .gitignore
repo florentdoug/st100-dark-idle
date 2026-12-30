@@ -1,0 +1,5 @@
+# Never commit Corsair firmware, original or patched
+*.bin
+*.zip
+*.rcc
+__pycache__/
