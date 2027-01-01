@@ -2,6 +2,7 @@
 
 Set ST100_OFFICIAL_FW to Corsair's ST100RGB.zip to also test the real patch.
 """
+import importlib
 import os
 import pathlib
 import sys
@@ -9,7 +10,7 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-import st100  # noqa: E402
+st100 = importlib.import_module("st100-dark-idle")
 
 IMAGE = bytes(range(256)) * 5 + b"tail"  # last page is partial
 

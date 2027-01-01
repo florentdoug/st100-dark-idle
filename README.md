@@ -2,7 +2,7 @@
 
 <a href="https://github.com/florentdoug/st100-dark-idle/releases"><img src="https://img.shields.io/github/downloads/florentdoug/st100-dark-idle/total?label=downloads&color=2e6b5f" alt="Downloads"></a>
 
-<a href="https://github.com/florentdoug/st100-dark-idle/releases/latest/download/st100.py"><img src="docs/download.svg" alt="Download st100.py" height="56"></a>
+<a href="https://github.com/florentdoug/st100-dark-idle/releases/latest/download/st100-dark-idle.py"><img src="docs/download-tool.svg" alt="Download st100-dark-idle" height="56"></a>
 
 <a href="https://ko-fi.com/florentdoug"><img src="docs/kofi-en.svg" alt="Buy me a coffee on Ko-fi" height="56"></a>
 
@@ -27,10 +27,10 @@ Nothing has to run in the background.
 The stand stores one lighting setting: a brightness level from 0 to 3. Level 0 keeps it dark when it is plugged in without iCUE:
 
 ```
-python st100.py brightness 0
+python st100-dark-idle.py brightness 0
 ```
 
-Limits: the rainbow still comes back when you quit iCUE, and it did during sleep on the tested PC. The stand can also stay dark with iCUE set to 100% brightness; 66% worked. `python st100.py brightness 3` restores the factory level.
+Limits: the rainbow still comes back when you quit iCUE, and it did during sleep on the tested PC. The stand can also stay dark with iCUE set to 100% brightness; 66% worked. `python st100-dark-idle.py brightness 3` restores the factory level.
 
 ## With the patch
 
@@ -39,25 +39,25 @@ You need Windows, Python 3.9 or later, and an ST100 with firmware 0.4.106.
 1. Get `ST100RGB.zip` from [Corsair's server](https://www3.corsair.com/software/CUE_V3/ST100RGB.zip). This repository does not contain any Corsair firmware, and the tool rejects any file other than the tested one.
 2. Check your stand:
    ```
-   python st100.py info
+   python st100-dark-idle.py info
    ```
 3. In iCUE, force a firmware update of the ST100. This confirms that the official update works on your stand before you try anything else.
 4. Create the patched file. This step does not touch the stand:
    ```
-   python st100.py patch ST100RGB.zip st100-patched.bin
+   python st100-dark-idle.py patch ST100RGB.zip st100-patched.bin
    ```
 5. Quit iCUE from its tray icon, then:
    ```
-   python st100.py flash st100-patched.bin
+   python st100-dark-idle.py flash st100-patched.bin
    ```
    The tool copies the file to a spare area of the stand's memory, reads it all back, and asks you to type `FLASH` before activating it. Do not unplug the stand or let the PC sleep.
-6. If you had stored brightness 0, restore the factory level with `python st100.py brightness 3`.
+6. If you had stored brightness 0, restore the factory level with `python st100-dark-idle.py brightness 3`.
 
-To confirm that the patch is active, keep iCUE closed and run `python st100.py brightness 3 --live`. The stand must stay dark. The version number does not change.
+To confirm that the patch is active, keep iCUE closed and run `python st100-dark-idle.py brightness 3 --live`. The stand must stay dark. The version number does not change.
 
 ## Going back
 
-Force a firmware update of the ST100 in iCUE. This was tested from the official firmware, **not yet from the patched one**. `python st100.py flash ST100RGB.zip` should also work, but has not been tested on hardware.
+Force a firmware update of the ST100 in iCUE. This was tested from the official firmware, **not yet from the patched one**. `python st100-dark-idle.py flash ST100RGB.zip` should also work, but has not been tested on hardware.
 
 Any firmware update made by iCUE removes the patch.
 
@@ -91,7 +91,7 @@ If this project helped you, you can buy me a coffee. Thank you!
 
 Ce projet garde le socle Corsair ST100 RGB **éteint quand iCUE ne le pilote pas**, au lieu d'afficher l'arc-en-ciel intégré : iCUE fermé, PC en veille, ou avant le lancement d'iCUE. Rien ne tourne en arrière-plan.
 
-- **Sans flash** : `python st100.py brightness 0` éteint le socle au branchement, mais l'arc-en-ciel revient quand on quitte iCUE.
+- **Sans flash** : `python st100-dark-idle.py brightness 0` éteint le socle au branchement, mais l'arc-en-ciel revient quand on quitte iCUE.
 - **Avec le correctif** : 4 octets du firmware officiel 0.4.106 sont modifiés. Le firmware de Corsair n'est pas fourni ici.
 
 **Attention : cela peut mettre l'éclairage définitivement en panne.** Testé sur un seul socle. Aucune méthode de secours n'est connue si le contrôleur LED ne répond plus. Projet non officiel, sans lien avec Corsair.
