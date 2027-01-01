@@ -1,5 +1,9 @@
 # st100-dark-idle
 
+<a href="https://github.com/florentdoug/st100-dark-idle/releases"><img src="https://img.shields.io/github/downloads/florentdoug/st100-dark-idle/total?label=downloads&color=2e6b5f" alt="Downloads"></a>
+
+<a href="https://github.com/florentdoug/st100-dark-idle/releases/latest/download/st100.py"><img src="docs/download.svg" alt="Download st100.py" height="56"></a>
+
 <a href="https://ko-fi.com/florentdoug"><img src="docs/kofi-en.svg" alt="Buy me a coffee on Ko-fi" height="56"></a>
 
 Keep the **Corsair ST100 RGB** headset stand dark when iCUE is not driving it, instead of showing its built-in rainbow.
