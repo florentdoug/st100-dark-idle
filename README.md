@@ -1,12 +1,55 @@
-# st100-dark-idle
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" alt="st100-dark-idle" width="460">
+  </picture>
+</p>
 
-<a href="https://github.com/florentdoug/st100-dark-idle/releases"><img src="https://img.shields.io/github/downloads/florentdoug/st100-dark-idle/total?label=downloads&color=2e6b5f" alt="Downloads"></a>
+<h3 align="center">Your headset stand, dark when it should be.</h3>
 
-<a href="https://github.com/florentdoug/st100-dark-idle/releases/latest/download/st100-dark-idle.py"><img src="docs/download-tool.svg" alt="Download st100-dark-idle" height="56"></a>
+<p align="center">
+  Keeps the Corsair ST100 RGB dark when iCUE is not driving it.<br>
+  No rainbow during sleep, nothing running in the background.
+</p>
 
-<a href="https://ko-fi.com/florentdoug"><img src="docs/kofi-en.svg" alt="Buy me a coffee on Ko-fi" height="56"></a>
+<p align="center">
+  <a href="https://github.com/florentdoug/st100-dark-idle/releases/latest"><img src="https://img.shields.io/github/v/release/florentdoug/st100-dark-idle?label=version&color=2e6b5f" alt="Latest version"></a>
+  <a href="https://github.com/florentdoug/st100-dark-idle/releases"><img src="https://img.shields.io/github/downloads/florentdoug/st100-dark-idle/total?label=downloads&color=2e6b5f" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/firmware-0.4.106-2e6b5f" alt="Firmware 0.4.106">
+  <img src="https://img.shields.io/badge/python-3.9%2B-2e6b5f" alt="Python 3.9 or later">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2e6b5f" alt="MIT license"></a>
+</p>
 
-Keep the **Corsair ST100 RGB** headset stand dark when iCUE is not driving it, instead of showing its built-in rainbow.
+<p align="center">
+  <b>English</b> · <a href="#résumé-en-français">Français</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/florentdoug/st100-dark-idle/releases/latest/download/st100-dark-idle.py"><img src="docs/download-tool.svg" alt="Download st100-dark-idle" height="56"></a>
+</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/florentdoug"><img src="docs/kofi-en.svg" alt="Buy me a coffee on Ko-fi" height="56"></a>
+</p>
+
+<p align="center">
+  <a href="docs/PATCH.md"><b>How the patch works</b></a> · <a href="docs/PROTOCOL.md">USB protocol</a> · <a href="https://github.com/florentdoug/st100-dark-idle/releases">All versions</a>
+</p>
+
+<table>
+  <tr><th width="50%">iCUE closed, original firmware</th><th width="50%">iCUE closed, patched</th></tr>
+  <tr>
+    <td><img src="docs/before.svg" alt="Illustration: rainbow base and lit logo"></td>
+    <td><img src="docs/after.svg" alt="Illustration: base and logo off"></td>
+  </tr>
+</table>
+
+> [!WARNING]
+> **This can permanently break your stand's lighting.** It has been tested on **one** ST100, with firmware 0.4.106. If the LED controller stops responding after flashing, no recovery method is known. It may void your warranty. Use it at your own risk.
+>
+> This is an unofficial project, not affiliated with or endorsed by Corsair. Corsair and iCUE are trademarks of their owner. Rules on reverse engineering and modified firmware vary by country, so check what applies to you.
+
+## What it does
 
 The ST100 has no "Hardware Lighting" option in iCUE: its firmware has nowhere to store a colour. This project documents its USB protocol and provides a 4-byte firmware patch, so the stand is:
 
@@ -14,13 +57,6 @@ The ST100 has no "Hardware Lighting" option in iCUE: its firmware has nowhere to
 - off when iCUE is closed, when the PC sleeps, and before iCUE starts.
 
 Nothing has to run in the background.
-
-*[Résumé en français](#résumé-en-français)*
-
-> [!WARNING]
-> **This can permanently break your stand's lighting.** It has been tested on **one** ST100, with firmware 0.4.106. If the LED controller stops responding after flashing, no recovery method is known. It may void your warranty. Use it at your own risk.
->
-> This is an unofficial project, not affiliated with or endorsed by Corsair. Corsair and iCUE are trademarks of their owner. Rules on reverse engineering and modified firmware vary by country, so check what applies to you.
 
 ## Without flashing
 
